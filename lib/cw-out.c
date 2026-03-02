@@ -254,12 +254,14 @@ static CURLcode cw_out_ptr_flush(struct cw_out_ctx *ctx,
         break;
       wlen = max_write ? CURLMIN(blen, max_write) : blen;
       if(otype == CW_OUT_BODY)
-        result = Curl_pgrs_deliver_inc(data, wlen);
+        result = Curl_pgrs_deliver_check(data, wlen);
       if(!result)
         result = cw_out_cb_write(ctx, data, wcb, wcb_data, otype,
                                  buf, wlen, &nwritten);
       if(result)
         return result;
+      if(otype == CW_OUT_BODY && nwritten)
+        Curl_pgrs_deliver_inc(data, nwritten);
       *pconsumed += nwritten;
       blen -= nwritten;
       buf += nwritten;

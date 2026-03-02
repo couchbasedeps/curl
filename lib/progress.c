@@ -342,14 +342,20 @@ void Curl_pgrsStartNow(struct Curl_easy *data)
 
 /* this counts how much data is delivered to the application, which
    in compressed cases may differ from downloaded amount */
-CURLcode Curl_pgrs_deliver_inc(struct Curl_easy *data, size_t delta)
+CURLcode Curl_pgrs_deliver_check(struct Curl_easy *data, size_t delta)
 {
   if(data->set.max_filesize &&
      ((curl_off_t)delta > data->set.max_filesize - data->progress.deliver))
     return CURLE_FILESIZE_EXCEEDED;
-  data->progress.deliver += delta;
   return CURLE_OK;
 }
+
+/* the check is already done, this is okay */
+void Curl_pgrs_deliver_inc(struct Curl_easy *data, size_t delta)
+{
+  data->progress.deliver += delta;
+}
+
 
 void Curl_pgrs_download_inc(struct Curl_easy *data, size_t delta)
 {

@@ -228,7 +228,7 @@ static CURLcode cw_out_ptr_flush(struct cw_out_ctx *ctx,
   curl_write_callback wcb = NULL;
   void *wcb_data;
   size_t max_write, min_write;
-  size_t wlen, nwritten;
+  size_t wlen, nwritten = 0;
   CURLcode result = CURLE_OK;
 
   /* If we errored once, we do not invoke the client callback again */

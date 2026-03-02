@@ -260,7 +260,7 @@ static CURLcode cw_out_ptr_flush(struct cw_out_ctx *ctx,
                                  buf, wlen, &nwritten);
       if(result)
         return result;
-      if(otype == CW_OUT_BODY && nwritten)
+      if(otype == CW_OUT_BODY)
         Curl_pgrs_deliver_inc(data, nwritten);
       *pconsumed += nwritten;
       blen -= nwritten;
